@@ -3,7 +3,7 @@ project(derinbot_gazebo)
 
 find_package(ament_cmake REQUIRED)
 
-install(DIRECTORY worlds launch config
+install(DIRECTORY worlds launch config models
   DESTINATION share/${PROJECT_NAME})
 
 ament_package()

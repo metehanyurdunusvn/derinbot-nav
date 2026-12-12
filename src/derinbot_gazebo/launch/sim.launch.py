@@ -2,7 +2,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration
@@ -35,6 +35,10 @@ def generate_launch_description():
         DeclareLaunchArgument('yaw', default_value='0.0', description='Başlangıç yönü (rad)'),
         DeclareLaunchArgument('rviz', default_value='true', description='RViz açılsın mı'),
     ]
+
+    # Gazebo'nun dünya dosyasındaki model:// dokularını (models/derinbot_textures) bulabilmesi için
+    resource_path = AppendEnvironmentVariable(
+        'GZ_SIM_RESOURCE_PATH', os.path.join(pkg_gazebo, 'models'))
 
     # 1) Gazebo ve dünya (-r: simülasyon oynatılarak başlar)
     gazebo = IncludeLaunchDescription(
@@ -86,6 +90,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription(declare_args + [
+        resource_path,
         gazebo,
         robot_state_publisher,
         spawn,
