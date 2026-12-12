@@ -59,7 +59,6 @@
   <material name="black">  <color rgba="0.05 0.05 0.05 1"/></material>
   <material name="grey">   <color rgba="0.50 0.50 0.50 1"/></material>
   <material name="dark">   <color rgba="0.15 0.15 0.20 1"/></material>
-  <material name="lamp">   <color rgba="1.00 0.95 0.60 1"/></material>   <!-- açık sarı far camı -->
 
   <!-- ===== base_footprint: zemindeki referans frame ===== -->
   <link name="base_footprint"/>
@@ -222,25 +221,8 @@
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- ===== Ön farlar (sadece görsel) ===== -->
-  <!-- Gövdenin ön yüzünde iki far; LiDAR tarama düzleminin (0.21 m) altında kalır -->
-  <link name="headlamp_link">
-    <xacro:macro name="headlamp_visual" params="y">
-      <visual>
-        <origin xyz="0 ${y} 0" rpy="0 ${pi/2} 0"/>
-        <geometry><cylinder radius="${headlamp_radius}" length="${headlamp_depth}"/></geometry>
-        <material name="lamp"/>
-      </visual>
-    </xacro:macro>
-    <xacro:headlamp_visual y="${headlamp_y}"/>
-    <xacro:headlamp_visual y="${-headlamp_y}"/>
-  </link>
-
-  <joint name="headlamp_joint" type="fixed">
-    <parent link="base_link"/>
-    <child link="headlamp_link"/>
-    <origin xyz="${body_length/2 + headlamp_depth/2} 0 ${headlamp_z}" rpy="0 0 0"/>
-  </joint>
+  <!-- ===== Görünüm: farlar, ışıklar, gövde kaplaması (sadece görsel; çarpışma ve kütle yok) ===== -->
+  <xacro:include filename="derinbot_appearance.xacro"/>
 
   <!-- ===== Gazebo plugin'leri (yukarıdaki parametreleri kullanır) ===== -->
   <xacro:include filename="derinbot_gazebo.xacro"/>

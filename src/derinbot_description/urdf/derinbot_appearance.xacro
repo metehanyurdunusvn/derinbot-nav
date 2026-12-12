@@ -1,0 +1,222 @@
+<?xml version="1.0"?>
+<!--
+  DerinBot görünümü: yeraltı tünel araştırma aracı.
+  Bu dosyadaki her şey SADECE GÖRSELDİR: collision ve inertial yok. Robotun çarpışma şekli, kütlesi,
+  tekerlekleri ve sensörleri derinbot.urdf.xacro'da tanımlıdır ve burada değişmez.
+  LiDAR tarama düzlemi base_link'te z = +0.11'dedir; buradaki parçalar ya bu düzlemin altında, ya
+  LiDAR'ın min menzili (0.12 m) içinde ya da direğin üstünde kalır, yani taramaya girmez.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===== Renkler ===== -->
+  <material name="hull_dark">   <color rgba="0.18 0.17 0.16 1"/></material>  <!-- alt etek -->
+  <material name="metal">       <color rgba="0.38 0.38 0.40 1"/></material>  <!-- güverte, jant -->
+  <material name="rubber">      <color rgba="0.07 0.07 0.07 1"/></material>  <!-- tampon, çerçeve -->
+  <material name="sand_dark">   <color rgba="0.58 0.45 0.31 1"/></material>  <!-- yan zırh paneli -->
+  <material name="lidar_glass"> <color rgba="0.05 0.07 0.12 1"/></material>  <!-- LiDAR pencere bandı -->
+  <material name="lamp">        <color rgba="1.00 0.95 0.75 1"/></material>  <!-- far camı -->
+  <material name="tail_red">    <color rgba="0.90 0.08 0.05 1"/></material>  <!-- stop lambası -->
+  <material name="beacon">      <color rgba="1.00 0.55 0.05 1"/></material>  <!-- uyarı lambası -->
+
+  <!-- ===== Gövde kaplaması: alt etek, güverte, tamponlar, yan paneller, köşe koruyucuları, far çerçeveleri ===== -->
+  <xacro:property name="hx" value="${body_length/2}"/>
+  <xacro:property name="hy" value="${body_width/2}"/>
+  <xacro:property name="hz" value="${body_height/2}"/>
+
+  <link name="body_trim_link">
+    <visual>  <!-- alt etek: gövdenin alt kenarını saran koyu bant -->
+      <origin xyz="0 0 ${-hz + 0.0175}"/>
+      <geometry><box size="${body_length + 0.01} ${body_width + 0.005} 0.035"/></geometry>
+      <material name="hull_dark"/>
+    </visual>
+    <visual>  <!-- üst güverte plakası -->
+      <origin xyz="0 0 ${hz + 0.004}"/>
+      <geometry><box size="${body_length - 0.07} ${body_width - 0.06} 0.008"/></geometry>
+      <material name="metal"/>
+    </visual>
+    <visual>  <!-- ön tampon -->
+      <origin xyz="${hx + 0.0125} 0 ${-hz + 0.03}"/>
+      <geometry><box size="0.025 ${body_width + 0.02} 0.045"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <visual>  <!-- arka tampon -->
+      <origin xyz="${-hx - 0.0125} 0 ${-hz + 0.03}"/>
+      <geometry><box size="0.025 ${body_width + 0.02} 0.045"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <xacro:macro name="side_panel" params="s">
+      <visual>  <!-- yan zırh paneli (tekerleklerin arkasında kalır) -->
+        <origin xyz="-0.095 ${s*(hy + 0.003)} 0.005"/>
+        <geometry><box size="0.23 0.006 0.07"/></geometry>
+        <material name="sand_dark"/>
+      </visual>
+    </xacro:macro>
+    <xacro:side_panel s="1"/>
+    <xacro:side_panel s="-1"/>
+    <xacro:macro name="corner_guard" params="sx sy">
+      <visual>  <!-- köşe koruyucu: gövdenin dikey kenarını yuvarlatır -->
+        <origin xyz="${sx*hx} ${sy*hy} 0"/>
+        <geometry><cylinder radius="0.013" length="${body_height}"/></geometry>
+        <material name="rubber"/>
+      </visual>
+    </xacro:macro>
+    <xacro:corner_guard sx="1" sy="1"/>
+    <xacro:corner_guard sx="1" sy="-1"/>
+    <xacro:corner_guard sx="-1" sy="1"/>
+    <xacro:corner_guard sx="-1" sy="-1"/>
+    <xacro:macro name="lamp_bezel" params="s">
+      <visual>  <!-- far çerçevesi -->
+        <origin xyz="${hx + 0.006} ${s*headlamp_y} ${headlamp_z}" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="${headlamp_radius + 0.01}" length="0.012"/></geometry>
+        <material name="rubber"/>
+      </visual>
+    </xacro:macro>
+    <xacro:lamp_bezel s="1"/>
+    <xacro:lamp_bezel s="-1"/>
+    <visual>  <!-- LiDAR pencere bandı (LiDAR'ın min menzili içinde, taramaya girmez) -->
+      <origin xyz="${lidar_x} 0 ${hz + pedestal_height + lidar_height/2}"/>
+      <geometry><cylinder radius="${lidar_radius + 0.0015}" length="0.012"/></geometry>
+      <material name="lidar_glass"/>
+    </visual>
+  </link>
+
+  <joint name="body_trim_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="body_trim_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <!-- ===== Ön farlar: parlayan camlar + gerçek spot ışıklar ===== -->
+  <link name="headlamp_link">
+    <xacro:macro name="headlamp_lens" params="s">
+      <visual>
+        <origin xyz="0 ${s*headlamp_y} 0" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="${headlamp_radius}" length="${headlamp_depth}"/></geometry>
+        <material name="lamp"/>
+      </visual>
+    </xacro:macro>
+    <xacro:headlamp_lens s="1"/>
+    <xacro:headlamp_lens s="-1"/>
+  </link>
+
+  <joint name="headlamp_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="headlamp_link"/>
+    <origin xyz="${hx + headlamp_depth/2} 0 ${headlamp_z}"/>
+  </joint>
+
+  <!-- Farların ışığı: öne ve hafif aşağı bakan spot ışıklar (yön far frame'inde: +x ileri) -->
+  <xacro:macro name="headlight" params="name s">
+    <light name="${name}" type="spot">
+      <pose>0.01 ${s*headlamp_y} 0 0 0 0</pose>
+      <diffuse>1.0 0.95 0.85 1</diffuse>
+      <specular>0.3 0.3 0.28 1</specular>
+      <intensity>2.0</intensity>
+      <direction>1 0 -0.12</direction>
+      <attenuation>
+        <range>8</range>
+        <constant>0.15</constant>
+        <linear>0.08</linear>
+        <quadratic>0.02</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0.35</inner_angle>
+        <outer_angle>0.80</outer_angle>
+        <falloff>1.0</falloff>
+      </spot>
+      <cast_shadows>false</cast_shadows>
+    </light>
+  </xacro:macro>
+
+  <gazebo reference="headlamp_link">
+    <xacro:headlight name="headlight_left" s="1"/>
+    <xacro:headlight name="headlight_right" s="-1"/>
+    <visual>
+      <material><emissive>1.0 0.95 0.75 1</emissive></material>
+    </visual>
+  </gazebo>
+
+  <!-- ===== Arka stop lambaları (parlayan kırmızı) ===== -->
+  <link name="taillamp_link">
+    <xacro:macro name="taillamp" params="s">
+      <visual>
+        <origin xyz="0 ${s*0.10} 0"/>
+        <geometry><box size="0.008 0.05 0.02"/></geometry>
+        <material name="tail_red"/>
+      </visual>
+    </xacro:macro>
+    <xacro:taillamp s="1"/>
+    <xacro:taillamp s="-1"/>
+  </link>
+
+  <joint name="taillamp_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="taillamp_link"/>
+    <origin xyz="${-hx - 0.004} 0 ${headlamp_z}"/>
+  </joint>
+
+  <gazebo reference="taillamp_link">
+    <visual>
+      <material><emissive>0.9 0.05 0.02 1</emissive></material>
+    </visual>
+  </gazebo>
+
+  <!-- ===== Jant göbekleri (tekerlekle birlikte döner) ===== -->
+  <xacro:macro name="wheel_hub" params="prefix s">
+    <link name="${prefix}_hub_link">
+      <visual>
+        <origin xyz="0 ${s*(wheel_width/2 + 0.004)} 0" rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="0.035" length="0.008"/></geometry>
+        <material name="metal"/>
+      </visual>
+    </link>
+    <joint name="${prefix}_hub_joint" type="fixed">
+      <parent link="${prefix}_wheel_link"/>
+      <child link="${prefix}_hub_link"/>
+      <origin xyz="0 0 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel_hub prefix="left" s="1"/>
+  <xacro:wheel_hub prefix="right" s="-1"/>
+
+  <!-- ===== Kamera lensi ve anten (direğin tepesinde, LiDAR düzleminin çok üstünde) ===== -->
+  <link name="camera_detail_link">
+    <visual>  <!-- lens -->
+      <origin xyz="${camera_size_x/2 + 0.004} 0 0" rpy="0 ${pi/2} 0"/>
+      <geometry><cylinder radius="0.012" length="0.008"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <visual>  <!-- anten çubuğu (dik durması için kameranın eğimi geri alınır) -->
+      <origin xyz="-0.005 0.02 ${camera_size_z/2 + 0.06}" rpy="0 ${-camera_pitch} 0"/>
+      <geometry><cylinder radius="0.003" length="0.12"/></geometry>
+      <material name="metal"/>
+    </visual>
+  </link>
+
+  <joint name="camera_detail_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_detail_link"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <!-- Anten ucundaki turuncu uyarı lambası -->
+  <link name="beacon_link">
+    <visual>
+      <geometry><sphere radius="0.011"/></geometry>
+      <material name="beacon"/>
+    </visual>
+  </link>
+
+  <joint name="beacon_joint" type="fixed">
+    <parent link="camera_detail_link"/>
+    <child link="beacon_link"/>
+    <origin xyz="${-0.005 - 0.06*sin(camera_pitch)} 0.02 ${camera_size_z/2 + 0.06 + 0.06*cos(camera_pitch)}"/>  <!-- anten çubuğunun üst ucu -->
+  </joint>
+
+  <gazebo reference="beacon_link">
+    <visual>
+      <material><emissive>1.0 0.5 0.05 1</emissive></material>
+    </visual>
+  </gazebo>
+
+</robot>
