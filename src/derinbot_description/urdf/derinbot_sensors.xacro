@@ -1,8 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ===== LiDAR: 360°, 10 Hz, 0.12-10 m ===== -->
-  <!-- Tarama düzlemi lidar_link orijininde (zeminden ~0.21 m): saksıları, çuvalları ve duvarları görür -->
+  <!-- ===== LiDAR: 350° (arkadaki direk hariç), 1° çözünürlük, 10 Hz, 0.12-10 m ===== -->
+  <!-- Tarama düzlemi lidar_link orijininde (zeminden ~0.21 m): duvarları ve engelleri görür -->
+  <!-- Direk LiDAR'ın 0.30 m arkasında ve tam 180°'de (açısal genişliği ~5.7°). Tam 360° taramada
+       SLAM ve costmap direği robotla birlikte hareket eden bir engel sanıyordu. Tarama ±175° ile
+       sınırlandırıldı: arkadaki 10°'lik dilim (direk dahil) hiç ölçülmüyor. -->
+  <xacro:property name="lidar_half_fov" value="${175*pi/180}"/>
+
   <gazebo reference="lidar_link">
     <sensor name="lidar" type="gpu_lidar">
       <topic>scan</topic>
@@ -13,10 +18,10 @@
       <lidar>
         <scan>
           <horizontal>
-            <samples>360</samples>
+            <samples>351</samples>                       <!-- -175°…+175°, 1° aralıkla -->
             <resolution>1</resolution>
-            <min_angle>${-pi}</min_angle>
-            <max_angle>${pi}</max_angle>
+            <min_angle>${-lidar_half_fov}</min_angle>
+            <max_angle>${lidar_half_fov}</max_angle>
           </horizontal>
           <vertical>
             <samples>1</samples>
