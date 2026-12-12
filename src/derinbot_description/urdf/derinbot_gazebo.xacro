@@ -16,7 +16,8 @@
       <tf_topic>tf</tf_topic>
       <frame_id>odom</frame_id>
       <child_frame_id>base_footprint</child_frame_id>
-      <odom_publisher_frequency>30</odom_publisher_frequency>
+      <!-- Plugin'in okuduğu etiket adı odom_publish_frequency (midterm'de yanlış yazılmıştı, yok sayılıyordu) -->
+      <odom_publish_frequency>50</odom_publish_frequency>
     </plugin>
 
     <!-- Tekerlek eklemlerinin açılarını yayınlar (RViz'de tekerlekler dönsün diye) -->
