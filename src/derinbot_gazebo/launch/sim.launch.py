@@ -27,10 +27,11 @@ def generate_launch_description():
 
     declare_args = [
         DeclareLaunchArgument(
-            'world', default_value=os.path.join(pkg_gazebo, 'worlds', 'greenhouse.sdf'),
+            'world', default_value=os.path.join(pkg_gazebo, 'worlds', 'underground_city.sdf'),
             description='Gazebo world dosyası'),
-        DeclareLaunchArgument('x', default_value='-4.0', description='Başlangıç x (m)'),
-        DeclareLaunchArgument('y', default_value='0.7', description='Başlangıç y (m)'),
+        # Varsayılan başlangıç: giriş galerisi, ana tünele (doğuya) bakıyor
+        DeclareLaunchArgument('x', default_value='-6.5', description='Başlangıç x (m)'),
+        DeclareLaunchArgument('y', default_value='0.0', description='Başlangıç y (m)'),
         DeclareLaunchArgument('yaw', default_value='0.0', description='Başlangıç yönü (rad)'),
         DeclareLaunchArgument('rviz', default_value='true', description='RViz açılsın mı'),
     ]
