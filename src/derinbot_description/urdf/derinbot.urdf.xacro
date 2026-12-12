@@ -44,21 +44,22 @@
   <xacro:property name="camera_mass"   value="0.05"/>
   <xacro:property name="camera_pitch"  value="${10*pi/180}"/>
 
-  <!-- Durum lambası -->
-  <xacro:property name="lamp_radius" value="0.025"/>
-  <xacro:property name="lamp_height" value="0.03"/>
-  <xacro:property name="lamp_x"      value="-0.03"/>
+  <!-- Ön farlar (yeraltı tünelleri için; sadece görsel) -->
+  <xacro:property name="headlamp_radius" value="0.022"/>
+  <xacro:property name="headlamp_depth"  value="0.015"/>
+  <xacro:property name="headlamp_y"      value="0.09"/>
+  <xacro:property name="headlamp_z"      value="0.02"/>
 
   <!-- Türetilen değerler -->
   <xacro:property name="base_z" value="${ground_clearance + body_height/2}"/>
   <xacro:property name="wheel_y" value="${body_width/2 + wheel_width/2 + wheel_gap}"/>
 
   <!-- ===== Renkler ===== -->
-  <material name="green">  <color rgba="0.20 0.60 0.25 1"/></material>
+  <material name="sand">   <color rgba="0.76 0.60 0.42 1"/></material>   <!-- Kapadokya tüfü tonu -->
   <material name="black">  <color rgba="0.05 0.05 0.05 1"/></material>
   <material name="grey">   <color rgba="0.50 0.50 0.50 1"/></material>
   <material name="dark">   <color rgba="0.15 0.15 0.20 1"/></material>
-  <material name="orange"> <color rgba="1.00 0.50 0.00 1"/></material>
+  <material name="lamp">   <color rgba="1.00 0.95 0.60 1"/></material>   <!-- açık sarı far camı -->
 
   <!-- ===== base_footprint: zemindeki referans frame ===== -->
   <link name="base_footprint"/>
@@ -73,7 +74,7 @@
   <link name="base_link">
     <visual>
       <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
-      <material name="green"/>
+      <material name="sand"/>
     </visual>
     <collision>
       <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
@@ -221,18 +222,24 @@
     <origin xyz="0 0 0" rpy="0 0 0"/>
   </joint>
 
-  <!-- ===== Durum lambası (sadece görsel) ===== -->
-  <link name="lamp_link">
-    <visual>
-      <geometry><cylinder radius="${lamp_radius}" length="${lamp_height}"/></geometry>
-      <material name="orange"/>
-    </visual>
+  <!-- ===== Ön farlar (sadece görsel) ===== -->
+  <!-- Gövdenin ön yüzünde iki far; LiDAR tarama düzleminin (0.21 m) altında kalır -->
+  <link name="headlamp_link">
+    <xacro:macro name="headlamp_visual" params="y">
+      <visual>
+        <origin xyz="0 ${y} 0" rpy="0 ${pi/2} 0"/>
+        <geometry><cylinder radius="${headlamp_radius}" length="${headlamp_depth}"/></geometry>
+        <material name="lamp"/>
+      </visual>
+    </xacro:macro>
+    <xacro:headlamp_visual y="${headlamp_y}"/>
+    <xacro:headlamp_visual y="${-headlamp_y}"/>
   </link>
 
-  <joint name="lamp_joint" type="fixed">
+  <joint name="headlamp_joint" type="fixed">
     <parent link="base_link"/>
-    <child link="lamp_link"/>
-    <origin xyz="${lamp_x} 0 ${body_height/2 + lamp_height/2}" rpy="0 0 0"/>
+    <child link="headlamp_link"/>
+    <origin xyz="${body_length/2 + headlamp_depth/2} 0 ${headlamp_z}" rpy="0 0 0"/>
   </joint>
 
   <!-- ===== Gazebo plugin'leri (yukarıdaki parametreleri kullanır) ===== -->
