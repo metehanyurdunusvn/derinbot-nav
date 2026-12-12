@@ -2,7 +2,7 @@
 <!--
   DerinBot yeraltı şehri (Kapadokya tarzı, tek kat)
   Alan: x -8..8, y -6..6 m. Kaya kütlesi oyulmuş tünel ve odalardan oluşur.
-  Bu dosyadaki oyulmuş bölümler: giris_ve_ana_tunel
+  Bu dosyadaki oyulmuş bölümler: giris_ve_ana_tunel, ahir
   Kaya kutuları serbest alanların (oda/tünel dikdörtgenleri) tümleyeni olarak hesaplanmıştır.
 -->
 <sdf version="1.10">
@@ -44,7 +44,7 @@
       </link>
     </model>
 
-    <!-- Kaya kütlesi: 6 kutu -->
+    <!-- Kaya kütlesi: 9 kutu -->
     <model name="kaya_kutlesi">
       <static>true</static>
       <link name="kaya_0">
@@ -58,9 +58,9 @@
         <visual name="visual"><geometry><box><size>15.5 4.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
       </link>
       <link name="kaya_2">
-        <pose>0.25 3.75 0.5 0 0 0</pose>
-        <collision name="collision"><geometry><box><size>15.5 4.5 1</size></box></geometry></collision>
-        <visual name="visual"><geometry><box><size>15.5 4.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
+        <pose>-6.25 3.75 0.5 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>2.5 4.5 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.5 4.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
       </link>
       <link name="kaya_3">
         <pose>1.5 -1.25 0.5 0 0 0</pose>
@@ -68,16 +68,55 @@
         <visual name="visual"><geometry><box><size>13 0.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
       </link>
       <link name="kaya_4">
-        <pose>1.5 1.25 0.5 0 0 0</pose>
+        <pose>-4.45 1.5 0.5 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.1 1 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.1 1 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
+      </link>
+      <link name="kaya_5">
+        <pose>1.5 5.75 0.5 0 0 0</pose>
         <collision name="collision"><geometry><box><size>13 0.5 1</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>13 0.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
       </link>
-      <link name="kaya_5">
+      <link name="kaya_6">
+        <pose>2.65 1.5 0.5 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>10.7 1 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>10.7 1 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
+      </link>
+      <link name="kaya_7">
+        <pose>3.25 3.75 0.5 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>9.5 3.5 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>9.5 3.5 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
+      </link>
+      <link name="kaya_8">
         <pose>6.75 0 0.5 0 0 0</pose>
         <collision name="collision"><geometry><box><size>2.5 2 1</size></box></geometry></collision>
         <visual name="visual"><geometry><box><size>2.5 2 1</size></box></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
       </link>
     </model>
 
+    <!-- ahir: odaya ait engeller -->
+    <model name="ahir_engeller">
+      <static>true</static>
+      <link name="yemlik_1">
+        <pose>-4 5.1 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.4 0.4 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.4 0.4 0.5</size></box></geometry><material><ambient>0.45 0.30 0.18 1</ambient><diffuse>0.45 0.30 0.18 1</diffuse></material></visual>
+      </link>
+      <link name="yemlik_2">
+        <pose>-2.3 5.1 0.25 0 0 0</pose>
+        <collision name="collision"><geometry><box><size>1.4 0.4 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.4 0.4 0.5</size></box></geometry><material><ambient>0.45 0.30 0.18 1</ambient><diffuse>0.45 0.30 0.18 1</diffuse></material></visual>
+      </link>
+      <link name="ahir_diregi">
+        <pose>-3.3 3.6 0.5 0 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.2</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.2</radius><length>1</length></cylinder></geometry><material><ambient>0.80 0.68 0.52 1</ambient><diffuse>0.80 0.68 0.52 1</diffuse></material></visual>
+      </link>
+      <link name="degirmen_tasi_ahir">
+        <pose>-2.1 1.13 0.55 1.5708 0 0</pose>
+        <collision name="collision"><geometry><cylinder><radius>0.55</radius><length>0.25</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.55</radius><length>0.25</length></cylinder></geometry><material><ambient>0.55 0.52 0.48 1</ambient><diffuse>0.55 0.52 0.48 1</diffuse></material></visual>
+      </link>
+    </model>
   </world>
 </sdf>
