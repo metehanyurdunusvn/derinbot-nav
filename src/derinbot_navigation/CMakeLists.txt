@@ -10,4 +10,9 @@ find_package(ament_cmake REQUIRED)
 install(DIRECTORY launch config maps rviz
   DESTINATION share/${PROJECT_NAME})
 
+# Otonom haritalama turu: ros2 run derinbot_navigation mapping_tour
+install(PROGRAMS scripts/mapping_tour.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME mapping_tour)
+
 ament_package()
