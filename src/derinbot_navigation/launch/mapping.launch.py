@@ -17,7 +17,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription, TimerAction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -48,11 +48,15 @@ def generate_launch_description():
         DeclareLaunchArgument('rviz', default_value='true', description='RViz açılsın mı'),
     ]
 
-    # 1) Dünya + robot + bridge (simülasyonun kendi RViz'i kapalı)
-    simulation = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(pkg_gazebo, 'launch', 'sim.launch.py')),
-        launch_arguments={'world': world, 'x': x, 'y': y, 'yaw': yaw, 'rviz': 'false'}.items(),
-    )
+    # 1) Dünya + robot + bridge (simülasyonun kendi RViz'i kapalı).
+    #    GroupAction kapsamı: include'a verilen rviz:=false bu dosyanın 'rviz' argümanına sızmasın
+    #    (ROS 2 launch'ta include argümanları kapsam yoksa üst dosyaya da geçer).
+    simulation = GroupAction(actions=[
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(pkg_gazebo, 'launch', 'sim.launch.py')),
+            launch_arguments={'world': world, 'x': x, 'y': y, 'yaw': yaw, 'rviz': 'false'}.items(),
+        ),
+    ])
 
     # 2) slam_toolbox (lifecycle düğümü; kendi launch dosyası configure/activate geçişlerini yapar).
     #    Robot dünyaya yerleşip /scan ve odom TF'i akmaya başlasın diye birkaç saniye sonra başlatılır.
