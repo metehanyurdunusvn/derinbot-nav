@@ -1,0 +1,82 @@
+# DerinBot – slam_toolbox (online async) haritalama parametreleri
+#
+# Temel: /opt/ros/lyrical/share/slam_toolbox/config/mapper_params_online_async.yaml
+# "# DEĞİŞTİ:" ile işaretli satırlar DerinBot ve yeraltı şehri için varsayılandan farklıdır;
+# gerekçeleri yanlarında yazılıdır. İşaretsiz satırlar bilinçli olarak varsayılanda bırakıldı.
+#
+# Robot özeti: diferansiyel sürüş, LiDAR lidar_link'te (zeminden 0.21 m), 351 örnek (±175°, 1°),
+# 10 Hz, menzil 0.12–10 m. Odometri: Gazebo DiffDrive, odom -> base_footprint, 50 Hz.
+# Dünya: 16 x 12 m yeraltı şehri, 1.2–2 m tüneller, iki döngü (loop closure için).
+
+slam_toolbox:
+  ros__parameters:
+
+    # Plugin params (varsayılan)
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # ROS parametreleri
+    use_sim_time: true            # DEĞİŞTİ: Gazebo saati (/clock); ödev tüm düğümlerde use_sim_time ister
+    odom_frame: odom              # DiffDrive plugin'inin odometri frame'i
+    map_frame: map
+    base_frame: base_footprint    # robotun zemindeki izdüşümü (TF: odom -> base_footprint -> base_link)
+    scan_topic: /scan
+    use_map_saver: true
+    mode: mapping
+
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.02        # map -> odom 50 Hz
+    map_update_interval: 2.0              # DEĞİŞTİ: 5.0 -> 2.0 s; harita RViz'de oluşurken daha akıcı görünsün
+    resolution: 0.05                      # 5 cm hücre: 1.2 m tünel = 24 hücre, yeterli ayrıntı
+    restamp_tf: false
+    min_laser_range: 0.12                 # DEĞİŞTİ: 0.0 -> 0.12 m; LiDAR'ın gerçek alt menzili
+    max_laser_range: 9.5                  # DEĞİŞTİ: 20 -> 9.5 m; LiDAR 10 m'de kesiliyor, sınırdaki ölçümler haritaya girmesin
+    minimum_time_interval: 0.3            # DEĞİŞTİ: 0.5 -> 0.3 s; yavaş robotta daha sık tarama işlensin
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    stack_size_to_use: 40000000
+    enable_interactive_mode: false        # DEĞİŞTİ: true -> false; RViz'de elle graf düzenleme kullanılmıyor
+
+    # Genel parametreler
+    use_scan_matching: true
+    use_scan_barycenter: true
+    minimum_travel_distance: 0.2          # DEĞİŞTİ: 0.5 -> 0.2 m; odalar küçük, tüneller dar: daha sık düğüm, daha ayrıntılı harita
+    minimum_travel_heading: 0.25          # DEĞİŞTİ: 0.5 -> 0.25 rad; yerinde dönüşlerde de yeni tarama eklensin
+    check_min_dist_and_heading_precisely: false
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 9.5   # DEĞİŞTİ: 10 -> 9.5 m; max_laser_range ile tutarlı
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 1.5
+    loop_search_maximum_distance: 4.0     # DEĞİŞTİ: 3.0 -> 4.0 m; döngüyü tamamlayıp başlangıca dönerken kapanış daha kolay yakalansın
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.45
+
+    # Korelasyon parametreleri (varsayılan)
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+
+    # Loop closure korelasyon parametreleri (varsayılan)
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # Scan matcher parametreleri (varsayılan)
+    distance_variance_penalty: 0.5
+    angle_variance_penalty: 1.0
+    fine_search_angle_offset: 0.00349
+    coarse_search_angle_offset: 0.349
+    coarse_angle_resolution: 0.0349
+    minimum_angle_penalty: 0.9
+    minimum_distance_penalty: 0.5
+    use_response_expansion: true
+    min_pass_through: 2
+    occupancy_threshold: 0.1
