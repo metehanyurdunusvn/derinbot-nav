@@ -1,0 +1,42 @@
+# Initial tuning values; validate against the simulation before finalizing.
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    global_frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    scan_topic: /scan
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    tf_broadcast: true
+    # Map origin is the known entrance spawn (world -6.5, 0, 0).
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+    # Match DerinBot's 0.12-10 m LiDAR.
+    laser_min_range: 0.12
+    laser_max_range: 10.0
+    laser_model_type: likelihood_field
+    max_beams: 120
+    # More hypotheses for relocalization in similar corridors.
+    min_particles: 1000
+    max_particles: 3000
+    # Update more often at the robot's low driving speed.
+    update_min_d: 0.05
+    update_min_a: 0.08
+    # Lower odometry noise for the calibrated simulated differential drive.
+    alpha1: 0.05
+    alpha2: 0.05
+    alpha3: 0.05
+    alpha4: 0.05
+    sigma_hit: 0.12
+    # Recovery: inject random particles when scan agreement drops.
+    recovery_alpha_fast: 0.1
+    recovery_alpha_slow: 0.001
+    transform_tolerance: 1.0
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: ""
