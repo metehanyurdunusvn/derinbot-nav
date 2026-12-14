@@ -55,7 +55,7 @@ Rock trial v2: runtime spawn succeeded; robot stopped near (5.96,0.31), sampled 
 
 ## Rock trial v3 (successful after costmap fix)
 
-Dynamic spawn during navigation from entrance to chapel. Goal SUCCEEDED, TOUR COMPLETE, exit 0. Wall duration 413.75 s. Sampled minimum robot-center to rock-center distance 0.8965 m, compared with 0.592 m during failed v2. At map x=6.4894 m robot y=-0.3556 m, passing south of the rock at (6.5,0.55). Final Gazebo map pose (9.955,2.954), distance 0.300 m from target (10.25,2.9). Nav2 success is relative to estimated pose; ground truth error needs further evaluation. Sampled clearance is not continuous contact instrumentation. No manual driving, safety monitor retained. CSV trace is recorded in docs/evidence/rock_trial_v3.csv. Three-room regression with the final obstacle-source parameters is still pending.
+Dynamic spawn during navigation from entrance to chapel. Goal SUCCEEDED, TOUR COMPLETE, exit 0. Wall duration 413.75 s. Sampled minimum robot-center to rock-center distance 0.8965 m, compared with 0.592 m during failed v2. At map x=6.4894 m robot y=-0.3556 m, passing south of the rock at (6.5,0.55). Final Gazebo map pose (9.955,2.954), distance 0.300 m from target (10.25,2.9). Nav2 success is relative to estimated pose; ground truth error needs further evaluation. Sampled clearance is not continuous contact instrumentation. No manual driving, safety monitor retained. CSV trace is recorded in docs/evidence/rock_trial_v3.csv. Final four-goal regression completed successfully; see below.
 
 Chapel AMCL stationary update check after v3: estimate moved from (10.058,2.851) to (10.050,2.859), approximately 0.134 m from Gazebo truth. Final regression with rock removed started. Live ROS graph verified publishers and RViz subscribers for /plan, /local_plan, /particle_cloud and both costmaps. QoS matched for each. A 10 s wall-time probe received 7 global plans, 6 particle clouds, 2 global costmaps, 3 local costmaps but no local plan message in that interval; actual local plan rendering still requires verification.
 
@@ -64,3 +64,7 @@ Live path validation during final regression: received 21 /local_plan messages (
 ## Static review before delivery
 
 Claude Code reviewed the five pasted configuration/launch/tour files against pre-Lyrical behavior. The flagged primary-controller nesting and duplicate localization lifecycle manager are not defects in the installed Lyrical release: live logs show both RotationShim and nested DWB loaded, and the installed localization_launch.py contains no lifecycle manager. Installed BasicNavigator signature supports isTaskComplete(task); successful actions validate the actual API and FeasiblePathHandler. The tour should be launched after all managed nodes are active, as in the documented procedure. No runtime code changed in response to these outdated findings.
+
+## Final four-goal regression
+
+With the final obstacle-source settings and fresh world (no rock), all four goals ahir, sapel, mutfak, giris returned SUCCEEDED, TOUR COMPLETE, process exit 0. Wall duration 1009.87 s. Raw action log: docs/evidence/final_regression.log. This is the final runtime validation; no further configuration changes were made.
