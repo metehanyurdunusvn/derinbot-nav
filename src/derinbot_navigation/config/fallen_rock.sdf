@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <!-- Spawn after mapping. Do not modify the saved map or original world. -->
+  <model name="dusen_kaya">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry><sphere><radius>0.30</radius></sphere></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><sphere><radius>0.30</radius></sphere></geometry>
+        <material>
+          <ambient>0.55 0.45 0.34 1</ambient>
+          <diffuse>0.55 0.45 0.34 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

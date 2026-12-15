@@ -1,0 +1,13 @@
+GOAL ahir: (3.2, 2.7)
+[INFO] [1797259655.251349170] [basic_navigator]: Navigating to goal: 3.2 2.7...
+RESULT ahir: SUCCEEDED
+GOAL sapel: (10.25, 2.9)
+[INFO] [1797259825.938238587] [basic_navigator]: Navigating to goal: 10.25 2.9...
+RESULT sapel: SUCCEEDED
+GOAL mutfak: (2.0, -4.2)
+[INFO] [1797260162.818274163] [basic_navigator]: Navigating to goal: 2.0 -4.2...
+RESULT mutfak: SUCCEEDED
+GOAL giris: (0.0, 0.0)
+[INFO] [1797260517.076011227] [basic_navigator]: Navigating to goal: 0.0 0.0...
+RESULT giris: SUCCEEDED
+TOUR COMPLETE
