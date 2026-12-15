@@ -68,3 +68,7 @@ Claude Code reviewed the five pasted configuration/launch/tour files against pre
 ## Final four-goal regression
 
 With the final obstacle-source settings and fresh world (no rock), all four goals ahir, sapel, mutfak, giris returned SUCCEEDED, TOUR COMPLETE, process exit 0. Wall duration 1009.87 s. Raw action log: docs/evidence/final_regression.log. This is the final runtime validation; no further configuration changes were made.
+
+## Presentation evidence
+
+The measured Gazebo trajectory over the saved map is plotted in docs/evidence/rock_trajectory.png. The GIF in the same directory is an accelerated replay of the recorded positions, not a Gazebo screen recording. Both are derived from rock_trial_v3.csv. Two WSL window captures were blank and are not included as evidence. Capture actual RViz/Gazebo footage on the demo computer.
