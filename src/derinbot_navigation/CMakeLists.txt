@@ -15,4 +15,8 @@ install(PROGRAMS scripts/mapping_tour.py
   DESTINATION lib/${PROJECT_NAME}
   RENAME mapping_tour)
 
+install(PROGRAMS scripts/navigation_tour.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME navigation_tour)
+
 ament_package()
