@@ -1,0 +1,1 @@
+Single initialpose message; no later reset. Map-frame truth: -1.7763568394002505e-15 2.093934561658662e-19 -1.098541683678551e-19 Submitted pose: 1.1499999999999981 0.35 0.3 Position error: 1.2020815280171306 XY standard deviation: 0.55 Yaw standard deviation: 0.4

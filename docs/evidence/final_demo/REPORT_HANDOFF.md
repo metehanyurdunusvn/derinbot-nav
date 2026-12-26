@@ -4,6 +4,23 @@ This folder contains real Gazebo/RViz screenshots, screen recordings and fresh m
 
 ## Localization: wrong initial pose while moving
 
+### Successful controlled wrong-pose test (new)
+
+With the existing localization parameters unchanged, a one-time initial pose of (1.15, 0.35, 0.30 rad) was submitted at the entrance (1.202 m positional offset, XY standard deviation 0.55 m). The first AMCL estimate had **1.179 m** position error. Driving and turning reduced it to **0.036 m** at the stopped final pose (96.9% reduction), without any subsequent pose injection, reset or operator-assisted correction. This demonstrates motion-driven convergence in the moderate-error case. The severe 4 m test below remains unchanged to document the limitation.
+
+| Phase | Sim. s after wrong pose | Truth x, y (m) | AMCL x, y (m) | Position error (m) |
+|---|---:|---|---|---:|
+| wrong_initial | 0.00 | (-0.000, 0.000) | (1.141, 0.295) | 1.179 |
+| forward_end | 7.00 | (1.036, -0.000) | (1.017, -0.008) | 0.020 |
+| rotate_left_end | 11.50 | (1.138, -0.100) | (1.061, -0.033) | 0.102 |
+| rotate_right_end | 16.00 | (1.039, 0.002) | (1.070, -0.055) | 0.065 |
+| forward_again_end | 21.00 | (1.679, -0.030) | (1.681, -0.066) | 0.036 |
+| final_stop_end | 23.00 | (1.681, -0.030) | (1.681, -0.066) | 0.036 |
+
+Evidence: [new convergence report, screenshots, raw CSV and actual video](amcl_convergence/README.md), [error plot](amcl_convergence/convergence_error.png), [trajectory](amcl_convergence/convergence_trajectory.png), [actual screen recording](amcl_convergence/live.mp4).
+
+### Severe wrong-pose test (original limitation)
+
 Fresh localization launch, saved map loaded, SLAM off. The initial pose was deliberately set to (3.2, 2.7) m in the map frame. The robot was driven using slow stamped velocity commands in localization mode; forward motion was guarded using the front LiDAR range. It moved and rotated before the first measurement, then underwent global relocalization and moved/rotated again. AMCL did not automatically recover from this severe wrong pose. The final result followed explicit operator-assisted reinitialization near the known real pose, not autonomous recovery.
 
 Gazebo model position was converted to map coordinates by adding 6.5 m to world x; y was unchanged. The table reports sampled ground truth and AMCL position at the marked phases. Measurements were sampled at stopped phases; small sampling delay is possible. Particle covariance can decrease while the estimate stays wrong, indicating false confidence in a local hypothesis.
@@ -43,7 +60,7 @@ Evidence: [navigation results CSV](navigation_results.csv), [ground truth trace]
 | Complete backup demo | [accelerated, labelled actual footage](derinbot_backup_demo.mp4) |
 | Raw recordings | [mapping excerpt](mapping_live.mp4), [localization](localization_live.mp4), [navigation](navigation_live.mp4) |
 
-Mapping footage shows a short actual SLAM building excerpt, not a recreation of the prior complete 57-waypoint map-building run. During this short live excerpt, the SLAM occupancy grid grew from 195 x 141 (1,488 known cells) to 233 x 171 (7,671 known cells). The existing full mapping evidence and final saved map remain in the repository. The 3 min 32 sec H.264 backup video is composed only from real screen recordings with explicitly labeled playback acceleration. No simulated trajectory animation is presented as live recording.
+Mapping footage shows a short actual SLAM building excerpt, not a recreation of the prior complete 57-waypoint map-building run. During this short live excerpt, the SLAM occupancy grid grew from 195 x 141 (1,488 known cells) to 233 x 171 (7,671 known cells). The existing full mapping evidence and final saved map remain in the repository. The updated H.264 backup video is composed only from real screen recordings with explicitly labeled playback acceleration; it includes the new moderate-error autonomous convergence trial appended after the original demo. No simulated trajectory animation is presented as live recording.
 
 ## Reproduction and changes
 

@@ -88,7 +88,7 @@ the estimate as the robot moves. Global reinitialization can be requested with
 `ros2 service call /reinitialize_global_localization std_srvs/srv/Empty "{}"`.
 If it does not converge, report that limitation and use a known approximate pose
 to recover; the severe wrong-pose trials did not converge automatically
-with either stationary or moving global relocalization.
+with either stationary or moving global relocalization. A new controlled moderate-offset trial demonstrated autonomous recovery during motion: the measured position error fell from 1.179 m to 0.036 m without another initial-pose message. See the [convergence test and evidence](docs/evidence/final_demo/amcl_convergence/README.md).
 
 ### Navigation mode (saved map + AMCL + Nav2 + RViz; no SLAM)
 
