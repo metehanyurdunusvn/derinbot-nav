@@ -87,7 +87,8 @@ Use **2D Pose Estimate** to deliberately set an incorrect pose. Drive slowly wit
 the estimate as the robot moves. Global reinitialization can be requested with
 `ros2 service call /reinitialize_global_localization std_srvs/srv/Empty "{}"`.
 If it does not converge, report that limitation and use a known approximate pose
-to recover; the previous stationary global recovery did not succeed.
+to recover; the severe wrong-pose trials did not converge automatically
+with either stationary or moving global relocalization.
 
 ### Navigation mode (saved map + AMCL + Nav2 + RViz; no SLAM)
 
@@ -137,6 +138,11 @@ not modified. Test results and known limitations are in
 
 For a live transform tree in either mode, run `ros2 run rqt_tf_tree rqt_tf_tree`
 in a separate sourced terminal.
+
+## Final report and backup demo
+
+[Final report handoff: measured results, real RViz/Gazebo screenshots, TF tree, plots, and backup demo](docs/evidence/final_demo/REPORT_HANDOFF.md).
+The [short H.264 backup demo](docs/evidence/final_demo/derinbot_backup_demo.mp4) uses actual accelerated screen recordings. Raw recordings are linked in the handoff.
 
 ## Robot interface
 

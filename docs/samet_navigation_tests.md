@@ -72,3 +72,12 @@ With the final obstacle-source settings and fresh world (no rock), all four goal
 ## Presentation evidence
 
 The measured Gazebo trajectory over the saved map is plotted in docs/evidence/rock_trajectory.png. The GIF in the same directory is an accelerated replay of the recorded positions, not a Gazebo screen recording. Both are derived from rock_trial_v3.csv. Two WSL window captures were blank and are not included as evidence. Capture actual RViz/Gazebo footage on the demo computer.
+
+
+## Final evidence follow-up (26 December 2026)
+
+A fresh saved-map localization run now includes the missing **moving wrong-pose experiment**. The 4.141 m initial position error increased to 4.389 m after movement. Global relocalization plus another movement reduced the post-reset error to 3.949 m, still not correct. Assisted initialization near the measured position followed by motion gave 0.053 m error. The test therefore documents the limitation honestly, not automatic recovery.
+
+A fresh navigation run visited barn, chapel and kitchen consecutively without manual driving or localization reset. All three actions succeeded. A runtime rock was inserted during the chapel leg, the minimum sampled robot-center to rock-center distance was 0.909 m, and it was removed after that goal. True target errors were 0.163 m, 0.275 m and 0.019 m. No navigation parameter values or saved map were changed.
+
+Real RViz/Gazebo screenshots, the navigation-mode rqt_tf_tree image, motion logs, CSV traces, plots and actual recordings are now linked in [the final report handoff](evidence/final_demo/REPORT_HANDOFF.md). The backup video includes a short live SLAM building excerpt and the localization/navigation recordings with labeled acceleration.
