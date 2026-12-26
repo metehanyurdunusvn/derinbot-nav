@@ -1,0 +1,4 @@
+goal,exit_code,truth_map_x,truth_map_y,target_error_m,min_rock_center_distance_m,plans_capture,rock_approach_capture,rock_detour_capture
+ahir,0,3.080971728597359,2.5884450016744136,0.1631326057062857,,True,False,False
+sapel,0,9.976657533681216,2.931107110254218,0.2751068087154581,0.9093500830102393,True,True,True
+mutfak,0,2.0082741255663574,-4.182346306866645,0.019496513409697786,,True,False,False
