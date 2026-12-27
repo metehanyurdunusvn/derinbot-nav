@@ -154,6 +154,8 @@ Visualization Manager:
     Enabled: true
     Value: true
     Color: 0; 220; 0
+    Line Style: Billboards
+    Line Width: 0.03
     Topic:
       Value: /plan
       Reliability Policy: Reliable
@@ -163,6 +165,13 @@ Visualization Manager:
     Enabled: true
     Value: true
     Color: 255; 100; 0
+    Line Style: Billboards
+    Line Width: 0.07
+    # Drawn above the robot model so the short (~0.34 m) DWB trajectory stays visible
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.6
     Topic:
       Value: /local_plan
       Reliability Policy: Reliable
